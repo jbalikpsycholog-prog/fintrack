@@ -35,13 +35,19 @@ REM Aktivace virtualniho prostredi
 call .venv\Scripts\activate.bat
 
 REM Instalace zavislosti
-REM POZN.: pouzivame "python -m pip", ne primo "pip.exe" - na nekterych
+REM POZN. 1: pouzivame "python -m pip", ne primo "pip.exe" - na nekterych
 REM pocitacich (firemni/IT sprava, Device Guard/WDAC politika) je pip.exe
 REM jako samostatny spustitelny soubor blokovan, zatimco python.exe povoleny
 REM je. "python -m pip" spusti pip jako soucast jiz povoleneho python.exe,
 REM takze se tomuto blokovani vyhne.
+REM POZN. 2: zamerne BEZ "--upgrade" - requirements.txt ma presne uzamcene
+REM (==) verze, takze upgrade by stejne nic nezmenil, jen by pri kazdem
+REM spusteni setup.bat zbytecne kontroloval internet a zpomaloval start.
+REM Kdyz se v budoucnu bude chtit nejaka knihovna aktualizovat, staci v
+REM requirements.txt rucne zvysit cislo verze - pak uz pip tu novou verzi
+REM sam donainstaluje.
 echo Instaluji zavislosti (muze trvat par minut)...
-%PYTHON% -m pip install -r requirements.txt --quiet --upgrade
+%PYTHON% -m pip install -r requirements.txt --quiet
 
 if %errorlevel% neq 0 (
     echo [CHYBA] Nepodarilo se nainstalovat zavislosti!

@@ -96,7 +96,11 @@ def main():
     server_thread.start()
 
     def open_browser():
-        for _ in range(80):  # az cca 20 vterin cekani na start serveru
+        for _ in range(240):  # az cca 60 vterin cekani na start serveru - po
+            # cerstve preinstalaci zavislosti (napr. po dlouhe odmlce, kdy
+            # pribyly nove verze knihoven) byva prvni start citelne pomalejsi
+            # nez obvykle, puvodnich 20s na to nekdy nestacilo a vyhazovalo to
+            # falesnou hlasku o selhani, i kdyz server mezitim normalne najel.
             if server.started:
                 break
             time.sleep(0.25)
