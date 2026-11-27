@@ -55,6 +55,19 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
+REM Odstraneni zkompilovanych souboru SQLAlchemy (.pyd)
+REM POZN.: Windows 11 "Inteligentni rizeni aplikaci" (Smart App Control)
+REM blokuje nove stazene nepodepsane .pyd soubory SQLAlchemy - server pak
+REM pri startu spadne (ImportError ... _util_cy). Ke kazdemu .pyd existuje
+REM ekvivalentni .py soubor, ktery Python po smazani .pyd automaticky pouzije.
+REM Vykonovy rozdil je pro tuhle aplikaci zanedbatelny. Krok bezi pri kazdem
+REM spusteni, protoze kazda aktualizace SQLAlchemy .pyd soubory vrati.
+if exist ".venv\Lib\site-packages\sqlalchemy" (
+    del /s /q ".venv\Lib\site-packages\sqlalchemy\*.pyd" >nul 2>&1
+)
+REM Uklid zbytku po aktualizaci, ktere pip nedokazal smazat (slozky "~...")
+for /d %%D in (".venv\Lib\site-packages\~qlalchemy*") do rmdir /s /q "%%D" >nul 2>&1
+
 REM Vytvoreni potrebnych slozek
 if not exist "static" mkdir static
 if not exist "receipts" mkdir receipts
